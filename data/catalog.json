@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "courses": [
+  {
+   "id": "qhktqt",
+   "code": "KTE306",
+   "name": "Quan hệ kinh tế quốc tế",
+   "desc": "Các hình thức và chủ thể của quan hệ kinh tế quốc tế, lý thuyết thương mại, chuỗi giá trị toàn cầu, thương mại dịch vụ và các hiệp định thương mại tự do của Việt Nam.",
+   "chapters": [
+    {
+     "id": "qhktqt-c1",
+     "no": 1,
+     "title": "Tổng quan về quan hệ kinh tế quốc tế",
+     "ready": true,
+     "n": 98,
+     "created": "14/12/2026",
+     "desc": "Khái niệm, sáu dòng chảy và các chủ thể của quan hệ kinh tế quốc tế; ba lăng kính phân tích; phụ thuộc không cân xứng và điểm nghẽn; bối cảnh địa kinh tế, cạnh tranh Mỹ – Trung, phân mảnh thương mại; chiến lược đóng – mở cửa, mô hình Đông Á và bài toán thoát bẫy thu nhập trung bình của Việt Nam."
+    },
+    {
+     "id": "qhktqt-c2",
+     "no": 2,
+     "title": "Thương mại quốc tế",
+     "ready": true,
+     "n": 63,
+     "created": "18/12/2026",
+     "desc": "Khái niệm và các hình thức thương mại quốc tế; thuyết trọng thương; lý thuyết lợi thế tuyệt đối của Adam Smith và lợi thế so sánh của David Ricardo kèm các bài tập tính chi phí cơ hội, tỷ giá trao đổi; mô hình Heckscher–Ohlin và nghịch lý Leontief."
+    },
+    {
+     "id": "qhktqt-c3",
+     "no": 3,
+     "title": "Hàng hóa và dịch vụ trong chuỗi giá trị toàn cầu",
+     "ready": true,
+     "n": 99,
+     "created": "20/12/2026",
+     "desc": "Từ Ricardo đến chuỗi giá trị toàn cầu; đường cong nụ cười và bốn con đường nâng cấp; thương mại tính theo giá trị gia tăng (TiVA, DVA, FVA); mô hình trọng lực; cơ cấu xuất nhập khẩu hàng hóa của Việt Nam, xu hướng China +1, xuất xứ và thống kê gương."
+    },
+    {
+     "id": "qhktqt-c4",
+     "no": 4,
+     "title": "Thương mại dịch vụ",
+     "ready": true,
+     "n": 90,
+     "created": "23/12/2026",
+     "desc": "Khái niệm, đặc điểm và phân loại dịch vụ; bốn phương thức cung cấp dịch vụ theo GATS; các nguyên tắc MFN, NT, minh bạch, tiếp cận thị trường; cách đọc biểu cam kết dịch vụ của Việt Nam; thương mại số, thuế số và quản trị dữ liệu."
+    },
+    {
+     "id": "qhktqt-c7",
+     "no": 7,
+     "title": "Hiệp định EVFTA",
+     "ready": true,
+     "n": 24,
+     "created": "23/12/2026",
+     "desc": "Cam kết xóa bỏ thuế nhập khẩu và thuế xuất khẩu giữa Việt Nam và EU theo từng nhóm hàng; quy tắc xuất xứ (cộng gộp, tiêu chí hai công đoạn với dệt may, EUR.1, tự chứng nhận); các cam kết về hàng rào kỹ thuật (TBT) và vệ sinh dịch tễ (SPS)."
+    }
+   ]
+  }
+ ]
+}
