@@ -324,6 +324,8 @@ dialog::backdrop{background:rgba(30,10,14,.45);backdrop-filter:blur(3px)}
 .ch,.course:not(.soon),.resume{border-color:transparent;box-shadow:var(--lift);transition:box-shadow .2s,transform .2s}
 a.ch:hover,.course:not(.soon):hover{box-shadow:var(--lift2);transform:translateY(-2px)}
 .ch.locked{box-shadow:none;border:1px dashed var(--line)}
+.chren{min-height:28px;font-size:12px;padding:0 10px;margin-inline-start:6px;border-radius:99px;vertical-align:middle;background:var(--soft);border-color:transparent}.chren:hover{background:var(--red-50);color:var(--red)}
+.chedit{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;padding:12px;border-radius:12px;background:var(--soft)}.chedit label{display:grid;gap:4px;font-size:12.5px;font-weight:600}.chedit input{min-height:38px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:14px}.chedit .ceNo{width:80px}.chedit label:nth-child(2){flex:1 1 280px}.chedit .ceT{width:100%}.chedit .row{flex-basis:100%;justify-content:flex-start}.chedit>span{flex-basis:100%}[data-chrow] b{display:inline}.chedit input:focus{border-color:var(--red);outline:none}
 .lockn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--red);background:var(--red-50);border-radius:99px;padding:3px 10px}
 @media(max-width:1100px){.lay{grid-template-columns:270px minmax(0,1fr);gap:22px}}
 @media(max-width:980px){.lay{grid-template-columns:250px minmax(0,1fr)}.side{position:sticky;display:grid;grid-template-columns:1fr}.side .mapp{grid-column:auto}.map{grid-template-columns:repeat(auto-fill,minmax(30px,1fr))}.map button{min-height:30px}}
@@ -361,7 +363,7 @@ const findCh=id=>{for(const c of CATALOG)for(const ch of c.chapters)if(ch.id===i
 
 /* ================= PLATFORM (db, user, config) ================= */
 let ENV=null; // {db,user,uid,owner,name}
-let CFG={slides:true,bg:{},hideCh:{},hideQ:{}},cfgReady=false,cfgDoc=null;
+let CFG={slides:true,bg:{},hideCh:{},hideQ:{},chName:{}},cfgReady=false,cfgDoc=null;
 let PROF=Object.assign({courses:[],settings:{font:'m',autoExpl:false,wind:true}},LS.get('ol:prof',{}));
 let profDoc=null;
 /* ===== chế độ website tĩnh (GitHub Pages): không có tài khoản Claude ===== */
@@ -380,7 +382,7 @@ function ghPut(path,contentB64,msg){const run=async()=>{let last;for(let a=0;a<4
  const p=ghQ.then(run,run);ghQ=p.catch(()=>{});return p}
 let cfgLastSig='';
 async function loadStaticCfg(){try{const d=await (await fetch('data/config.json?t='+Date.now(),{cache:'no-store'})).json();if(GH.ok&&cfgDirtyAt&&Date.now()-cfgDirtyAt<180000)return;const sg=JSON.stringify(d);if(sg===cfgLastSig)return;cfgLastSig=sg;
- CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{})};cfgReady=true;onCfg()}catch(e){}}
+ CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{}),chName:Object.assign({},d.chName||{})};cfgReady=true;onCfg()}catch(e){}}
 let cfgDirtyAt=0;
 if(STATIC){loadStaticCfg();setInterval(()=>{if(document.visibilityState==='visible')loadStaticCfg()},60000);addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadStaticCfg()});
  ghVerify().then(ok=>{$('adminBtn').hidden=!ok;syncFab();if(ok){const h=location.hash.slice(1);if(h.startsWith('quan-tri')||P||CATALOG.some(c=>c.id===h))route()}})}
@@ -388,12 +390,12 @@ const envP=(async()=>{try{if(!window.claude||!claude.use)return null;const[db,us
  const uid=await user.id();let owner=false,name='';try{owner=!!(await user.isOwner())}catch(e){}try{const me=await user.me();name=(me&&me.name)||''}catch(e){}
  ENV={db,user,uid,owner,name};return ENV}catch(e){return null}})();
 envP.then(env=>{renderAcct();if(!env)return;$('adminBtn').hidden=!env.owner;syncFab();
- cfgDoc=env.db.doc('config/site');cfgDoc.onSnapshot(s=>{const d=s.exists?s.data():{};CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{})};if(!(s.metadata&&s.metadata.fromCache))cfgReady=true;onCfg()},()=>{});
+ cfgDoc=env.db.doc('config/site');cfgDoc.onSnapshot(s=>{const d=s.exists?s.data():{};CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{}),chName:Object.assign({},d.chName||{})};if(!(s.metadata&&s.metadata.fromCache))cfgReady=true;onCfg()},()=>{});
  profDoc=env.db.doc('data/users/'+env.uid+'/profile');profDoc.onSnapshot(s=>{if(!s.exists)return;const d=s.data();PROF={courses:Array.isArray(d.courses)?d.courses.slice():PROF.courses,settings:Object.assign({},PROF.settings,d.settings||{})};LS.set('ol:prof',PROF);applySettings();const h=location.hash.slice(1)||'home';if(!P&&(h==='home'||h==='tai-khoan'||CATALOG.some(c=>c.id===h)))route()},()=>{})});
 let cfgTimer=null,cfgWait=[];
 function saveCfg(){if(STATIC){if(!OWN())return Promise.resolve(false);cfgDirtyAt=Date.now();clearTimeout(cfgTimer);return new Promise(res=>{cfgWait.push(res);cfgTimer=setTimeout(async()=>{const w=cfgWait;cfgWait=[];const ok=await saveCfgNow();w.forEach(f=>f(ok))},700)})}return saveCfgCloud()}
-async function saveCfgNow(){{try{cfgDirtyAt=Date.now();await ghPut('data/config.json',b64u(JSON.stringify({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:new Date().toISOString()},null,1)),'Cập nhật cấu hình website');toast('Đã lưu. Người dùng sẽ thấy thay đổi sau khoảng 1–2 phút.');return true}catch(e){toast(e.status===401||e.status===403?'Mã truy cập GitHub không còn hiệu lực':'Không lưu được lên GitHub ('+(e.status||'lỗi')+')');return false}}}
-async function saveCfgCloud(){if(!cfgDoc||!OWN())return false;try{await cfgDoc.set({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:Date.now()});return true}catch(e){toast('Không lưu được cấu hình');return false}}
+async function saveCfgNow(){{try{cfgDirtyAt=Date.now();await ghPut('data/config.json',b64u(JSON.stringify({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,chName:CFG.chName,updated:new Date().toISOString()},null,1)),'Cập nhật cấu hình website');toast('Đã lưu. Người dùng sẽ thấy thay đổi sau khoảng 1–2 phút.');return true}catch(e){toast(e.status===401||e.status===403?'Mã truy cập GitHub không còn hiệu lực':'Không lưu được lên GitHub ('+(e.status||'lỗi')+')');return false}}}
+async function saveCfgCloud(){if(!cfgDoc||!OWN())return false;try{await cfgDoc.set({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,chName:CFG.chName,updated:Date.now()});return true}catch(e){toast('Không lưu được cấu hình');return false}}
 function saveProf(){LS.set('ol:prof',PROF);if(profDoc)profDoc.set({courses:PROF.courses,settings:PROF.settings,updated:Date.now()}).catch(()=>{})}
 function applySettings(){document.body.classList.toggle('big',PROF.settings.font==='l')}
 applySettings();
@@ -402,7 +404,9 @@ const chOff=id=>!!CFG.hideCh[id];
 const effN=ch=>ch.n-(CFG.hideQ[ch.id]||[]).filter(id=>!ANS[ch.id]||ANS[ch.id][id]!=null).length;
 const visChs=c=>c.chapters.filter(x=>!chOff(x.id)||(OWN()));
 let cfgSig='',cfgSeen=false;
-function onCfg(){const sg=JSON.stringify([CFG.hideCh,CFG.hideQ]),hideChanged=sg!==cfgSig;cfgSig=sg;
+function applyNames(){let ch=false;CATALOG.forEach(c=>c.chapters.forEach(x=>{if(x._title==null){x._title=x.title;x._no=x.no}const o=CFG.chName[x.id]||{},t=o.title||x._title,n=o.no!=null&&o.no!==''?o.no:x._no;if(t!==x.title||n!==x.no){x.title=t;x.no=n;ch=true}}));return ch}
+function paintPracticeNames(){if(!P||!$('list'))return;const b=document.querySelector('.band');if(b){b.querySelector('h1').textContent=P.ch.title;b.querySelector('.kick').textContent=`${P.course.name} · ${P.course.code} · Chương ${P.ch.no}`}crumbs([['Trang chủ','home'],[P.course.name,P.course.id],['Chương '+P.ch.no,P.ch.id]])}
+function onCfg(){const namesChanged=applyNames();const sg=JSON.stringify([CFG.hideCh,CFG.hideQ]),hideChanged=sg!==cfgSig||namesChanged;cfgSig=sg;if(P&&namesChanged)paintPracticeNames();
  if(P&&$('list')){if(chOff(P.ch.id)&&!(OWN())){toast('Chương này đã bị khóa bởi chủ sở hữu');location.hash=P.course.id;return}if(hideChanged)applyHideQ();renderAll()}
  else if(!edit){const h=location.hash.slice(1)||'home';if((hideChanged&&(h==='home'||CATALOG.some(c=>c.id===h)))||(!cfgSeen&&h.startsWith('quan-tri')))route()}
  cfgSeen=true;
@@ -792,10 +796,17 @@ function viewAdmin(){stopSync();crumbs([['Trang chủ','home'],['Quản trị','
  const bgRows=[...CATALOG.map(c=>[c.id,'Môn: '+c.name]),...CATALOG.flatMap(c=>c.chapters.filter(x=>x.ready).map(x=>[x.id,`Chương ${x.no}: ${x.title}`]))];
  $('app').innerHTML=`<div class="wrap acc"><nav><a href="#tai-khoan">Hồ sơ và cài đặt</a><a class="on" href="#quan-tri">Quản trị website</a></nav><section><h1 style="font-size:24px;font-weight:800;text-transform:uppercase;margin-bottom:6px">Quản trị website</h1><p class="muted" style="margin:0 0 20px">Chỉ tài khoản chủ website thấy trang này. Thay đổi được áp dụng ngay cho mọi người dùng.${STATIC?' Trên website, thay đổi được lưu vào repo GitHub và hiện với người dùng sau khoảng 1–2 phút. <a href="#home" id="ownOut" style="color:var(--red);font-weight:700">Khóa quản trị trên máy này</a>':''}</p>
  <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Nội dung</h2><div class="set"><div><div><b>Hiển thị ảnh slide bài giảng</b><span>Tắt để ẩn ảnh slide và dòng “Xem lại slide” ở phần lời giải của mọi người dùng</span></div><span class="sw"><input type="checkbox" id="adSlides" ${CFG.slides!==false?'checked':''}><i></i></span></div></div>
- ${CATALOG.map(c=>`<h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Chương của môn ${esc(c.name)}</h2><div class="set">${c.chapters.map(ch=>{const nh=(CFG.hideQ[ch.id]||[]).length;return `<div><div><b>Chương ${ch.no}: ${esc(ch.title)}</b><span>${chOff(ch.id)?'đang khóa với người dùng':'đang mở'} · ${ch.n} câu${nh?' · ẩn '+nh+' câu':''}${ch.ready?` · <a href="#quan-tri/${ch.id}" style="color:var(--red);font-weight:700">quản lý câu hỏi</a>`:''}</span></div><span class="sw" title="Mở chương cho người dùng"><input type="checkbox" data-chvis="${ch.id}" ${chOff(ch.id)?'':'checked'} aria-label="Mở chương ${ch.no} cho người dùng"><i></i></span></div>`}).join('')}</div>`).join('')}
+ ${CATALOG.map(c=>`<h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Chương của môn ${esc(c.name)}</h2><div class="set">${c.chapters.map(ch=>{const nh=(CFG.hideQ[ch.id]||[]).length;return `<div data-chrow="${ch.id}"><div style="flex:1"><b>Chương ${esc(ch.no)}: ${esc(ch.title)}</b> <button class="chren" data-chren="${ch.id}" title="Sửa tên chương" aria-label="Sửa tên chương ${esc(ch.no)}">✎ Sửa tên</button><span style="display:block">${chOff(ch.id)?'đang khóa với người dùng':'đang mở'} · ${ch.n} câu${nh?' · ẩn '+nh+' câu':''}${ch.ready?` · <a href="#quan-tri/${ch.id}" style="color:var(--red);font-weight:700">quản lý câu hỏi</a>`:''}</span></div><span class="sw" title="Mở chương cho người dùng"><input type="checkbox" data-chvis="${ch.id}" ${chOff(ch.id)?'':'checked'} aria-label="Mở chương ${ch.no} cho người dùng"><i></i></span></div>`}).join('')}</div>`).join('')}
  <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Ảnh nền</h2><div class="set">${bgRows.map(([k,t])=>`<div><div><b>${esc(t)}</b><span>${CFG.bg[k]?'đang dùng ảnh nền · độ đậm '+Math.round(CFG.bg[k].op*100)+'%':'chưa có ảnh nền'}</span></div><a href="#${k}" style="font-weight:700;color:var(--red);font-size:14px">Mở để chỉnh</a></div>`).join('')}</div>
  <p class="muted" style="font-size:13px">Để đổi ảnh nền: mở trang môn hoặc chương, bấm nút mũi tên trắng ngay dưới dòng mô tả của dải tiêu đề, tải ảnh lên, kéo thanh độ đậm và kéo trực tiếp trên ảnh để chọn vị trí.</p></section></div>`;
  if($('ownOut'))$('ownOut').onclick=e=>{e.preventDefault();ownerLogout()};
+ document.querySelectorAll('[data-chren]').forEach(b=>b.onclick=()=>{const id=b.dataset.chren,f=findCh(id),ch=f.ch,row=b.closest('[data-chrow]'),box=row.firstElementChild;if(box.querySelector('.chedit'))return;
+  const ed=document.createElement('div');ed.className='chedit';ed.innerHTML=`<label>Số chương<input type="text" value="${esc(ch.no)}" maxlength="6" class="ceNo"></label><label style="flex:1">Tên chương<input type="text" value="${esc(ch.title)}" maxlength="140" class="ceT"></label><div class="row" style="margin:0"><button class="ceReset" type="button">Khôi phục tên gốc</button><button class="ceCancel" type="button">Hủy</button><button class="btn-red ceSave" type="button">Lưu tên</button></div><span class="muted" style="font-size:12px">Tên gốc: Chương ${esc(ch._no)} – ${esc(ch._title)}</span>`;box.appendChild(ed);ed.querySelector('.ceT').focus();
+  ed.querySelector('.ceCancel').onclick=()=>ed.remove();
+  const commit=async v=>{if(v)CFG.chName[id]=v;else delete CFG.chName[id];applyNames();if(await saveCfg()){toast('Đã cập nhật tên chương');viewAdmin()}};
+  ed.querySelector('.ceReset').onclick=()=>commit(null);
+  ed.querySelector('.ceSave').onclick=()=>{const t=ed.querySelector('.ceT').value.trim(),n=ed.querySelector('.ceNo').value.trim();if(!t){toast('Tên chương không được để trống');return}const v={};if(t!==ch._title)v.title=t;if(n&&String(n)!==String(ch._no))v.no=/^\d+$/.test(n)?+n:n;commit(Object.keys(v).length?v:null)};
+  ed.addEventListener('keydown',e=>{if(e.key==='Enter')ed.querySelector('.ceSave').click();if(e.key==='Escape')ed.remove()})});
  document.querySelectorAll('[data-chvis]').forEach(x=>x.onchange=async()=>{const id=x.dataset.chvis;if(x.checked)delete CFG.hideCh[id];else CFG.hideCh[id]=1;if(await saveCfg())toast(x.checked?'Đã mở khóa chương':'Đã khóa chương với người dùng')});
  $('adSlides').onchange=async e=>{CFG.slides=e.target.checked;if(await saveCfg())toast(CFG.slides?'Đã bật hiển thị slide':'Đã ẩn slide với mọi người dùng')}}
 $('adminBtn').onclick=()=>location.hash='quan-tri';
@@ -830,7 +841,7 @@ function route(){closeMenus();closeBgEditor();const h=location.hash.slice(1)||'h
  if(f)return viewCourse(f.course);
  viewHome()}
 addEventListener('hashchange',route);
-fetch('data/catalog.json?t='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{CATALOG=d.courses;route()}).catch(()=>{$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được danh mục môn học. Thử tải lại trang.</p>'});
+fetch('data/catalog.json?t='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{CATALOG=d.courses;applyNames();route()}).catch(()=>{$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được danh mục môn học. Thử tải lại trang.</p>'});
 }
 </script>
 </body>
