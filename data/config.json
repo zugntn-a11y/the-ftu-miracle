@@ -1,7 +1,15 @@
 {
  "slides": false,
- "bg": {},
+ "bg": {
+  "qhktqt": {
+   "url": "bg/qhktqt.jpg?v=1bc3ab13",
+   "id": "1bc3ab13cc5925cec63389ef19674ebd81823caf",
+   "op": 1,
+   "x": 50,
+   "y": 50
+  }
+ },
  "hideCh": {},
  "hideQ": {},
- "updated": "2026-12-25T14:41:42.598Z"
+ "updated": "2026-12-25T14:44:35.064Z"
 }
