@@ -1,18 +1,10 @@
 {
  "slides": false,
- "bg": {
-  "qhktqt": {
-   "url": "bg/qhktqt.jpg?v=1bc3ab13",
-   "id": "1bc3ab13cc5925cec63389ef19674ebd81823caf",
-   "op": 1,
-   "x": 50,
-   "y": 6
-  }
- },
+ "bg": {},
  "hideCh": {
   "qhktqt-c7": 1,
   "qhktqt-c4": 1
  },
  "hideQ": {},
- "updated": "2026-12-25T14:50:21.745Z"
+ "updated": "2026-12-25T14:51:36.299Z"
 }
