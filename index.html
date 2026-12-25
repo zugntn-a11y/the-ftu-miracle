@@ -369,12 +369,15 @@ const STATIC=!(window.claude&&window.claude.use);
 const OWN=()=>STATIC?!!GH.ok:!!(ENV&&ENV.owner);
 const guessRepo=()=>{const h=location.hostname;if(!h.endsWith('github.io'))return '';const o=h.split('.')[0],seg=location.pathname.split('/').filter(Boolean)[0];return o+'/'+(seg&&!seg.includes('.')?seg:o+'.github.io')};
 const GH={tok:LS.get('ol:ghtok',''),repo:LS.get('ol:ghrepo','')||guessRepo(),branch:'main',ok:false};
-async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+path,Object.assign({headers:{Authorization:'Bearer '+GH.tok,Accept:'application/vnd.github+json'}},opt||{}));if(!r.ok)throw Object.assign(new Error('gh '+r.status),{status:r.status});return r.status===204?null:r.json()}
+async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+path,Object.assign({cache:'no-store',headers:{Authorization:'Bearer '+GH.tok,Accept:'application/vnd.github+json'}},opt||{}));if(!r.ok)throw Object.assign(new Error('gh '+r.status),{status:r.status});return r.status===204?null:r.json()}
 async function ghVerify(){if(!GH.tok||!GH.repo){GH.ok=false;return false}try{const r=await ghApi('');GH.ok=!!(r.permissions&&r.permissions.push);GH.branch=r.default_branch||'main'}catch(e){GH.ok=false}return GH.ok}
 const b64u=str=>btoa(unescape(encodeURIComponent(str)));
 async function blobB64(b){const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
-async function ghPut(path,contentB64,msg){let sha;try{const cur=await ghApi('/contents/'+path+'?ref='+GH.branch);sha=cur.sha}catch(e){if(e.status!==404)throw e}
- const r=await ghApi('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:contentB64,branch:GH.branch,...(sha?{sha}:{})})});return r.content.sha}
+let ghQ=Promise.resolve();
+function ghPut(path,contentB64,msg){const run=async()=>{let last;for(let a=0;a<4;a++){let sha;try{const cur=await ghApi('/contents/'+encodeURI(path)+'?ref='+GH.branch+'&_='+Date.now());sha=cur.sha}catch(e){if(e.status!==404)throw e}
+  try{const r=await ghApi('/contents/'+encodeURI(path),{method:'PUT',body:JSON.stringify({message:msg,content:contentB64,branch:GH.branch,...(sha?{sha}:{})})});return r.content.sha}
+  catch(e){last=e;if(e.status===409||e.status===422){await new Promise(r=>setTimeout(r,700*(a+1)));continue}throw e}}throw last};
+ const p=ghQ.then(run,run);ghQ=p.catch(()=>{});return p}
 let cfgLastSig='';
 async function loadStaticCfg(){try{const d=await (await fetch('data/config.json?t='+Date.now(),{cache:'no-store'})).json();if(GH.ok&&cfgDirtyAt&&Date.now()-cfgDirtyAt<180000)return;const sg=JSON.stringify(d);if(sg===cfgLastSig)return;cfgLastSig=sg;
  CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{})};cfgReady=true;onCfg()}catch(e){}}
@@ -387,8 +390,10 @@ const envP=(async()=>{try{if(!window.claude||!claude.use)return null;const[db,us
 envP.then(env=>{renderAcct();if(!env)return;$('adminBtn').hidden=!env.owner;syncFab();
  cfgDoc=env.db.doc('config/site');cfgDoc.onSnapshot(s=>{const d=s.exists?s.data():{};CFG={slides:d.slides!==false,bg:Object.assign({},d.bg||{}),hideCh:Object.assign({},d.hideCh||{}),hideQ:Object.assign({},d.hideQ||{})};if(!(s.metadata&&s.metadata.fromCache))cfgReady=true;onCfg()},()=>{});
  profDoc=env.db.doc('data/users/'+env.uid+'/profile');profDoc.onSnapshot(s=>{if(!s.exists)return;const d=s.data();PROF={courses:Array.isArray(d.courses)?d.courses.slice():PROF.courses,settings:Object.assign({},PROF.settings,d.settings||{})};LS.set('ol:prof',PROF);applySettings();const h=location.hash.slice(1)||'home';if(!P&&(h==='home'||h==='tai-khoan'||CATALOG.some(c=>c.id===h)))route()},()=>{})});
-async function saveCfg(){if(STATIC){if(!OWN())return false;try{cfgDirtyAt=Date.now();await ghPut('data/config.json',b64u(JSON.stringify({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:new Date().toISOString()},null,1)),'Cập nhật cấu hình website');toast('Đã lưu. Người dùng sẽ thấy thay đổi sau khoảng 1–2 phút.');return true}catch(e){toast(e.status===401||e.status===403?'Mã truy cập GitHub không còn hiệu lực':'Không lưu được lên GitHub ('+(e.status||'lỗi')+')');return false}}
- if(!cfgDoc||!OWN())return false;try{await cfgDoc.set({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:Date.now()});return true}catch(e){toast('Không lưu được cấu hình');return false}}
+let cfgTimer=null,cfgWait=[];
+function saveCfg(){if(STATIC){if(!OWN())return Promise.resolve(false);cfgDirtyAt=Date.now();clearTimeout(cfgTimer);return new Promise(res=>{cfgWait.push(res);cfgTimer=setTimeout(async()=>{const w=cfgWait;cfgWait=[];const ok=await saveCfgNow();w.forEach(f=>f(ok))},700)})}return saveCfgCloud()}
+async function saveCfgNow(){{try{cfgDirtyAt=Date.now();await ghPut('data/config.json',b64u(JSON.stringify({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:new Date().toISOString()},null,1)),'Cập nhật cấu hình website');toast('Đã lưu. Người dùng sẽ thấy thay đổi sau khoảng 1–2 phút.');return true}catch(e){toast(e.status===401||e.status===403?'Mã truy cập GitHub không còn hiệu lực':'Không lưu được lên GitHub ('+(e.status||'lỗi')+')');return false}}}
+async function saveCfgCloud(){if(!cfgDoc||!OWN())return false;try{await cfgDoc.set({slides:CFG.slides,bg:CFG.bg,hideCh:CFG.hideCh,hideQ:CFG.hideQ,updated:Date.now()});return true}catch(e){toast('Không lưu được cấu hình');return false}}
 function saveProf(){LS.set('ol:prof',PROF);if(profDoc)profDoc.set({courses:PROF.courses,settings:PROF.settings,updated:Date.now()}).catch(()=>{})}
 function applySettings(){document.body.classList.toggle('big',PROF.settings.font==='l')}
 applySettings();
@@ -589,7 +594,7 @@ function viewCourse(c){stopSync();crumbs([['Trang chủ','home'],[c.name,c.id]])
 async function viewPractice(course,ch){
  crumbs([['Trang chủ','home'],[course.name,course.id],['Chương '+ch.no,ch.id]]);LS.set('ol:last',ch.id);
  $('app').innerHTML=`<p class="wrap" style="padding:60px 20px;color:var(--mut)">Đang tải chương ${ch.no}…</p>`;
- let data;try{data=await (await fetch('data/'+ch.id+'.json')).json()}catch(e){$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được dữ liệu chương. Thử tải lại trang.</p>';return}
+ let data;try{data=await (await fetch('data/'+ch.id+'.json',{cache:'no-cache'})).json()}catch(e){$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được dữ liệu chương. Thử tải lại trang.</p>';return}
  const st=Object.assign(blank(),LS.get('ol:'+ch.id,{}));
  P={course,ch,all:data.q,rows:data.q,secs:data.sections,secName:Object.fromEntries(data.sections.map(x=>[x.k,x.n])),cap:data.cap||{},st,byId:{},lastOk:null};applyHideQ();
  ANS[ch.id]=Object.fromEntries(data.q.map(r=>[r[0],r[4]]));LS.set('ol:ans',ANS);
@@ -802,7 +807,7 @@ async function viewAdminCh(chId){stopSync();const f=findCh(chId);
  if(!OWN()||!f||!f.ch.ready){location.hash='quan-tri';return}
  const{course,ch}=f;crumbs([['Trang chủ','home'],['Quản trị','quan-tri'],['Chương '+ch.no,'quan-tri/'+chId]]);
  $('app').innerHTML='<p class="wrap" style="padding:60px 20px;color:var(--mut)">Đang tải câu hỏi…</p>';
- let data;try{data=await (await fetch('data/'+chId+'.json')).json()}catch(e){$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được dữ liệu chương.</p>';return}
+ let data;try{data=await (await fetch('data/'+chId+'.json',{cache:'no-cache'})).json()}catch(e){$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được dữ liệu chương.</p>';return}
  if(location.hash.slice(1)!=='quan-tri/'+chId)return;
  const draw=()=>{const H=hq(chId);let n=0;const q=$('aq').value.trim().toLowerCase();
   $('aqList').innerHTML=data.q.map(r=>{const off=H.has(r[0]),no=off?'—':++n;if(q&&!r[2].toLowerCase().includes(q))return'';return `<div class="adm-q ${off?'off':''}"><span class="n">${no==='—'?'—':'Câu '+no}</span><p>${esc(r[2])}<span class="tagp" style="display:block">Phần ${esc(r[1])} · mã ${esc(r[0])}</span></p><span class="sw"><input type="checkbox" data-qvis="${esc(r[0])}" ${off?'':'checked'} aria-label="Hiển thị câu hỏi"><i></i></span></div>`}).join('')||'<div><span class="muted">Không có câu nào khớp.</span></div>';
@@ -825,7 +830,7 @@ function route(){closeMenus();closeBgEditor();const h=location.hash.slice(1)||'h
  if(f)return viewCourse(f.course);
  viewHome()}
 addEventListener('hashchange',route);
-fetch('data/catalog.json').then(r=>r.json()).then(d=>{CATALOG=d.courses;route()}).catch(()=>{$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được danh mục môn học. Thử tải lại trang.</p>'});
+fetch('data/catalog.json?t='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{CATALOG=d.courses;route()}).catch(()=>{$('app').innerHTML='<p class="wrap" style="padding:60px 20px">Không tải được danh mục môn học. Thử tải lại trang.</p>'});
 }
 </script>
 </body>
