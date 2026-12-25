@@ -5,7 +5,7 @@
    "id": "qhktqt",
    "code": "KTE306",
    "name": "Quan hệ kinh tế quốc tế",
-   "desc": "Các hình thức và chủ thể của quan hệ kinh tế quốc tế, lý thuyết thương mại, chuỗi giá trị toàn cầu, thương mại dịch vụ và các hiệp định thương mại tự do của Việt Nam.",
+   "desc": "Các hình thức và chủ thể của quan hệ kinh tế quốc tế, lý thuyết thương mại, chuỗi giá trị toàn cầu, thương mại dịch vụ, đầu tư quốc tế, liên kết kinh tế quốc tế và các hiệp định thương mại tự do của Việt Nam.",
    "chapters": [
     {
      "id": "qhktqt-c1",
@@ -42,6 +42,24 @@
      "n": 90,
      "created": "23/12/2026",
      "desc": "Khái niệm, đặc điểm và phân loại dịch vụ; bốn phương thức cung cấp dịch vụ theo GATS; các nguyên tắc MFN, NT, minh bạch, tiếp cận thị trường; cách đọc biểu cam kết dịch vụ của Việt Nam; thương mại số, thuế số và quản trị dữ liệu."
+    },
+    {
+     "id": "qhktqt-c5",
+     "no": 5,
+     "title": "Đầu tư quốc tế",
+     "ready": true,
+     "n": 86,
+     "created": "25/12/2026",
+     "desc": "Khái niệm, chủ thể và nguyên nhân của đầu tư quốc tế; FDI và các hình thức Greenfield, M&A; lý thuyết OLI, chu kỳ sống sản phẩm, đàn sếu bay; bức tranh FDI vào Việt Nam năm 2025 và đầu tư ra nước ngoài; hiệp định đầu tư, ISDS, thuế tối thiểu toàn cầu; đầu tư gián tiếp, ODA và vai trò của đầu tư quốc tế."
+    },
+    {
+     "id": "qhktqt-c6",
+     "no": 6,
+     "title": "Liên kết kinh tế quốc tế",
+     "ready": true,
+     "n": 49,
+     "created": "25/12/2026",
+     "desc": "Khái niệm và nguyên nhân hình thành liên kết kinh tế quốc tế; năm cấp độ từ khu vực mậu dịch tự do đến liên minh chính trị; tạo lập và chuyển hướng thương mại; bài học từ khủng hoảng nợ Hy Lạp và Brexit; các liên kết kinh tế mà Việt Nam tham gia."
     },
     {
      "id": "qhktqt-c7",
