@@ -71,6 +71,295 @@
      "desc": "Cam kết xóa bỏ thuế nhập khẩu và thuế xuất khẩu giữa Việt Nam và EU theo từng nhóm hàng; quy tắc xuất xứ (cộng gộp, tiêu chí hai công đoạn với dệt may, EUR.1, tự chứng nhận); các cam kết về hàng rào kỹ thuật (TBT) và vệ sinh dịch tễ (SPS)."
     }
    ]
+  },
+  {
+   "id": "esp121",
+   "code": "ESP121",
+   "name": "Tiếng Anh chuyên ngành 2 (Giao tiếp kinh doanh)",
+   "group": true,
+   "desc": "Thuật ngữ cốt lõi của giáo trình Essentials of Business Communication: kỹ năng giao tiếp nơi làm việc, quy trình viết 3×3, soạn và chỉnh sửa thông điệp, e-mail, memo, báo cáo, thuyết trình và tìm việc.",
+   "chapters": [
+    {
+     "id": "esp121-c1-gf",
+     "no": 1,
+     "mode": "gap",
+     "title": "Thriving in a Digital, Social, and Mobile Workplace",
+     "ready": true,
+     "n": 18,
+     "created": "26/12/2026",
+     "desc": "Kỹ năng mềm và trí tuệ cảm xúc, nền kinh tế chia sẻ và kinh tế việc làm tự do, lắng nghe thấu cảm, giao tiếp phi ngôn ngữ và các khía cạnh văn hóa trong giao tiếp liên văn hóa."
+    },
+    {
+     "id": "esp121-c1-mcq",
+     "no": 1,
+     "mode": "mcq",
+     "title": "Thriving in a Digital, Social, and Mobile Workplace",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Kỹ năng mềm và trí tuệ cảm xúc, nền kinh tế chia sẻ và kinh tế việc làm tự do, lắng nghe thấu cảm, giao tiếp phi ngôn ngữ và các khía cạnh văn hóa trong giao tiếp liên văn hóa."
+    },
+    {
+     "id": "esp121-c2-gf",
+     "no": 2,
+     "mode": "gap",
+     "title": "Planning Business Messages",
+     "ready": true,
+     "n": 13,
+     "created": "26/12/2026",
+     "desc": "Quá trình giao tiếp từ mã hóa, kênh truyền, nhiễu đến giải mã và phản hồi; thông điệp cung cấp thông tin và thuyết phục, độ phong phú của kênh, sự đồng cảm và biệt ngữ."
+    },
+    {
+     "id": "esp121-c2-mcq",
+     "no": 2,
+     "mode": "mcq",
+     "title": "Planning Business Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Quá trình giao tiếp từ mã hóa, kênh truyền, nhiễu đến giải mã và phản hồi; thông điệp cung cấp thông tin và thuyết phục, độ phong phú của kênh, sự đồng cảm và biệt ngữ."
+    },
+    {
+     "id": "esp121-c3-gf",
+     "no": 3,
+     "mode": "gap",
+     "title": "Organizing and Drafting Business Messages",
+     "ready": true,
+     "n": 23,
+     "created": "26/12/2026",
+     "desc": "Nghiên cứu sơ cấp và thứ cấp, động não và sơ đồ tư duy, chiến lược trực tiếp và gián tiếp, các lỗi câu, câu chủ động và bị động, cấu trúc song song, bổ ngữ và cách viết đoạn văn mạch lạc."
+    },
+    {
+     "id": "esp121-c3-mcq",
+     "no": 3,
+     "mode": "mcq",
+     "title": "Organizing and Drafting Business Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Nghiên cứu sơ cấp và thứ cấp, động não và sơ đồ tư duy, chiến lược trực tiếp và gián tiếp, các lỗi câu, câu chủ động và bị động, cấu trúc song song, bổ ngữ và cách viết đoạn văn mạch lạc."
+    },
+    {
+     "id": "esp121-c4-gf",
+     "no": 4,
+     "mode": "gap",
+     "title": "Revising Business Messages",
+     "ready": true,
+     "n": 22,
+     "created": "26/12/2026",
+     "desc": "Biên tập, đọc soát và đánh giá; cắt bỏ từ thừa, cụm từ sáo mòn, tiếng lóng và động từ bị vùi lấp; khoảng trắng, lề, kiểu chữ và khả năng đọc lướt."
+    },
+    {
+     "id": "esp121-c4-mcq",
+     "no": 4,
+     "mode": "mcq",
+     "title": "Revising Business Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Biên tập, đọc soát và đánh giá; cắt bỏ từ thừa, cụm từ sáo mòn, tiếng lóng và động từ bị vùi lấp; khoảng trắng, lề, kiểu chữ và khả năng đọc lướt."
+    },
+    {
+     "id": "esp121-c5-gf",
+     "no": 5,
+     "mode": "gap",
+     "title": "Short Workplace Messages and Digital Media",
+     "ready": true,
+     "n": 15,
+     "created": "26/12/2026",
+     "desc": "Điện toán đám mây, VPN, e-mail và trả lời xen kẽ, nhắn tin tức thời và SMS, lừa đảo qua mạng và phần mềm độc hại, podcast, blog và người có sức ảnh hưởng."
+    },
+    {
+     "id": "esp121-c5-mcq",
+     "no": 5,
+     "mode": "mcq",
+     "title": "Short Workplace Messages and Digital Media",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Điện toán đám mây, VPN, e-mail và trả lời xen kẽ, nhắn tin tức thời và SMS, lừa đảo qua mạng và phần mềm độc hại, podcast, blog và người có sức ảnh hưởng."
+    },
+    {
+     "id": "esp121-c6-gf",
+     "no": 6,
+     "mode": "gap",
+     "title": "Positive and Neutral Messages",
+     "ready": true,
+     "n": 7,
+     "created": "26/12/2026",
+     "desc": "Đưa ý chính lên đầu, thức mệnh lệnh và trần thuật, thư khiếu nại và thư giải quyết khiếu nại, lắng nghe mạng xã hội và luật về lời xin lỗi."
+    },
+    {
+     "id": "esp121-c6-mcq",
+     "no": 6,
+     "mode": "mcq",
+     "title": "Positive and Neutral Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Đưa ý chính lên đầu, thức mệnh lệnh và trần thuật, thư khiếu nại và thư giải quyết khiếu nại, lắng nghe mạng xã hội và luật về lời xin lỗi."
+    },
+    {
+     "id": "esp121-c7-gf",
+     "no": 7,
+     "mode": "gap",
+     "title": "Bad-News Messages",
+     "ready": true,
+     "n": 6,
+     "created": "26/12/2026",
+     "desc": "Chiến lược trực tiếp và gián tiếp khi báo tin xấu, lời xin lỗi, sự đồng cảm, chỉ số đồng cảm và kỹ thuật củng cố niềm tin vào sản phẩm."
+    },
+    {
+     "id": "esp121-c7-mcq",
+     "no": 7,
+     "mode": "mcq",
+     "title": "Bad-News Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Chiến lược trực tiếp và gián tiếp khi báo tin xấu, lời xin lỗi, sự đồng cảm, chỉ số đồng cảm và kỹ thuật củng cố niềm tin vào sản phẩm."
+    },
+    {
+     "id": "esp121-c8-gf",
+     "no": 8,
+     "mode": "gap",
+     "title": "Persuasive Messages",
+     "ready": true,
+     "n": 20,
+     "created": "26/12/2026",
+     "desc": "Thuyết phục và phản ứng chống đối, thư quảng cáo trực tiếp và thư rác, mô hình AIDA, lời kêu gọi lý trí và cảm xúc, đặc điểm và lợi ích, ethos, pathos, logos, kairos và phóng đại."
+    },
+    {
+     "id": "esp121-c8-mcq",
+     "no": 8,
+     "mode": "mcq",
+     "title": "Persuasive Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Thuyết phục và phản ứng chống đối, thư quảng cáo trực tiếp và thư rác, mô hình AIDA, lời kêu gọi lý trí và cảm xúc, đặc điểm và lợi ích, ethos, pathos, logos, kairos và phóng đại."
+    },
+    {
+     "id": "esp121-c9-gf",
+     "no": 9,
+     "mode": "gap",
+     "title": "Informal Reports",
+     "ready": true,
+     "n": 12,
+     "created": "26/12/2026",
+     "desc": "Báo cáo cung cấp thông tin và phân tích, văn phong thân mật và trang trọng, các định dạng báo cáo (memo, thư, bản thảo, PDF, slide) và đồ họa thông tin."
+    },
+    {
+     "id": "esp121-c9-mcq",
+     "no": 9,
+     "mode": "mcq",
+     "title": "Informal Reports",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Báo cáo cung cấp thông tin và phân tích, văn phong thân mật và trang trọng, các định dạng báo cáo (memo, thư, bản thảo, PDF, slide) và đồ họa thông tin."
+    },
+    {
+     "id": "esp121-c10-gf",
+     "no": 10,
+     "mode": "gap",
+     "title": "Proposals and Formal Reports",
+     "ready": true,
+     "n": 52,
+     "created": "26/12/2026",
+     "desc": "Các loại đề xuất và RFP, cấu trúc báo cáo chính thức, phương pháp nghiên cứu, ghi nguồn và đạo văn, các loại biểu đồ, phần đầu và phần cuối báo cáo, chuẩn trích dẫn MLA và APA."
+    },
+    {
+     "id": "esp121-c10-mcq",
+     "no": 10,
+     "mode": "mcq",
+     "title": "Proposals and Formal Reports",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Các loại đề xuất và RFP, cấu trúc báo cáo chính thức, phương pháp nghiên cứu, ghi nguồn và đạo văn, các loại biểu đồ, phần đầu và phần cuối báo cáo, chuẩn trích dẫn MLA và APA."
+    },
+    {
+     "id": "esp121-c11-gf",
+     "no": 11,
+     "mode": "gap",
+     "title": "Professionalism at Work: Business Etiquette, Teamwork, and Meetings",
+     "ready": true,
+     "n": 28,
+     "created": "26/12/2026",
+     "desc": "Tính chuyên nghiệp và nghi thức kinh doanh, sự lịch thiệp, kỹ năng cứng và mềm, đạo đức, giọng nói, làm việc nhóm ảo và mô hình kết hợp, mệt mỏi do họp trực tuyến."
+    },
+    {
+     "id": "esp121-c11-mcq",
+     "no": 11,
+     "mode": "mcq",
+     "title": "Professionalism at Work: Business Etiquette, Teamwork, and Meetings",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Tính chuyên nghiệp và nghi thức kinh doanh, sự lịch thiệp, kỹ năng cứng và mềm, đạo đức, giọng nói, làm việc nhóm ảo và mô hình kết hợp, mệt mỏi do họp trực tuyến."
+    },
+    {
+     "id": "esp121-c12-gf",
+     "no": 12,
+     "mode": "gap",
+     "title": "Business Presentations",
+     "ready": true,
+     "n": 15,
+     "created": "26/12/2026",
+     "desc": "Chứng sợ nói trước đám đông, thông điệp đọng lại, ưu thế của hình ảnh, thiết kế slide và quy tắc 6 × 6, các cách trình bày và phản ứng chiến – chạy – đóng băng."
+    },
+    {
+     "id": "esp121-c12-mcq",
+     "no": 12,
+     "mode": "mcq",
+     "title": "Business Presentations",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Chứng sợ nói trước đám đông, thông điệp đọng lại, ưu thế của hình ảnh, thiết kế slide và quy tắc 6 × 6, các cách trình bày và phản ứng chiến – chạy – đóng băng."
+    },
+    {
+     "id": "esp121-c13-gf",
+     "no": 13,
+     "mode": "gap",
+     "title": "The Job Search, Résumés, and Cover Messages",
+     "ready": true,
+     "n": 21,
+     "created": "26/12/2026",
+     "desc": "Trắc nghiệm tính cách, thị trường việc làm công khai và ẩn, xây dựng mạng lưới quan hệ, các loại hồ sơ xin việc, hệ thống ATS, hồ sơ năng lực điện tử và thư xin việc."
+    },
+    {
+     "id": "esp121-c13-mcq",
+     "no": 13,
+     "mode": "mcq",
+     "title": "The Job Search, Résumés, and Cover Messages",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Trắc nghiệm tính cách, thị trường việc làm công khai và ẩn, xây dựng mạng lưới quan hệ, các loại hồ sơ xin việc, hệ thống ATS, hồ sơ năng lực điện tử và thư xin việc."
+    },
+    {
+     "id": "esp121-c14-gf",
+     "no": 14,
+     "mode": "gap",
+     "title": "Interviewing and Following Up",
+     "ready": true,
+     "n": 12,
+     "created": "26/12/2026",
+     "desc": "Các loại phỏng vấn sàng lọc, tuyển dụng, hội đồng, nhóm, liên tiếp và qua video; câu hỏi tình huống, câu hỏi hành vi và hiện tượng “bốc hơi”."
+    },
+    {
+     "id": "esp121-c14-mcq",
+     "no": 14,
+     "mode": "mcq",
+     "title": "Interviewing and Following Up",
+     "ready": false,
+     "n": 0,
+     "created": "26/12/2026",
+     "desc": "Các loại phỏng vấn sàng lọc, tuyển dụng, hội đồng, nhóm, liên tiếp và qua video; câu hỏi tình huống, câu hỏi hành vi và hiện tượng “bốc hơi”."
+    }
+   ]
   }
  ]
 }
